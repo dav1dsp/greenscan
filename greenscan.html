@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>GreenScan – Nachhaltiger leben</title>
+  <style>
+    :root{
+      --bg:#0b0f14;
+      --card:#121824;
+      --muted:#9fb0c3;
+      --text:#e9f0f7;
+      --accent:#58d68d;
+      --accent2:#4aa3ff;
+      --warn:#ffcc66;
+      --danger:#ff6b6b;
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+      --radius: 18px;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+    }
+    body{
+      margin:0;
+      background: radial-gradient(1200px 800px at 20% -10%, rgba(88,214,141,.18), transparent 60%),
+                  radial-gradient(900px 700px at 110% 10%, rgba(74,163,255,.16), transparent 55%),
+                  var(--bg);
+      color:var(--text);
+      min-height:100vh;
+    }
+    header{
+      padding:18px 16px 8px;
+      max-width:900px;
+      margin:0 auto;
+    }
+    .brand{
+      display:flex; gap:10px; align-items:center;
+    }
+    .logo{
+      width:42px;height:42px;border-radius:14px;
+      background: linear-gradient(135deg, rgba(88,214,141,.95), rgba(74,163,255,.95));
+      box-shadow: var(--shadow);
+      display:grid; place-items:center;
+      font-weight:800; color:#061018;
+    }
+    h1{ margin:0; font-size:1.25rem; }
+    p.sub{ margin:6px 0 0; color:var(--muted); line-height:1.4; font-size:.95rem; }
+
+    main{ max-width:900px; margin:0 auto; padding:10px 16px 80px; }
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap:12px;
+      margin-top:14px;
+    }
+    @media (min-width:720px){
+      .grid{ grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      h1{ font-size:1.4rem; }
+    }
+    .card{
+      background:rgba(18,24,36,.85);
+      border:1px solid rgba(255,255,255,.08);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding:14px;
+      cursor:pointer;
+      transition: transform .08s ease, border-color .15s ease;
+      user-select:none;
+    }
+    .card:hover{ transform: translateY(-1px); border-color: rgba(88,214,141,.35); }
+    .emoji{ font-size:1.7rem; }
+    .title{ margin:10px 0 4px; font-weight:700; }
+    .desc{ margin:0; color:var(--muted); font-size:.9rem; line-height:1.35; }
+
+    .panel{
+      margin-top:14px;
+      background:rgba(18,24,36,.75);
+      border:1px solid rgba(255,255,255,.08);
+      border-radius: var(--radius);
+      padding:14px;
+      box-shadow: var(--shadow);
+    }
+    .row{ display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
+    .pill{
+      font-size:.85rem;
+      padding:8px 10px;
+      border-radius:999px;
+      background: rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.08);
+      color: var(--text);
+      cursor:pointer;
+    }
+    .pill.active{ border-color: rgba(74,163,255,.6); box-shadow: 0 0 0 3px rgba(74,163,255,.15); }
+    .search{
+      width:100%;
+      margin-top:10px;
+      display:flex;
+      gap:10px;
+    }
+    input{
+      flex:1;
+      padding:12px 12px;
+      border-radius:14px;
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(0,0,0,.25);
+      color: var(--text);
+      outline:none;
+    }
+    input::placeholder{ color: rgba(159,176,195,.75); }
+    button{
+      padding:12px 14px;
+      border-radius:14px;
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(88,214,141,.18);
+      color: var(--text);
+      cursor:pointer;
+    }
+    button:hover{ border-color: rgba(88,214,141,.5); }
+
+    .tips{ margin-top:12px; display:grid; gap:10px; }
+    .tip{
+      background: rgba(0,0,0,.22);
+      border:1px solid rgba(255,255,255,.08);
+      border-radius: 16px;
+      padding:12px;
+    }
+    .tip h3{ margin:0 0 6px; font-size:1rem; }
+    .tip ul{ margin:0; padding-left:18px; color:var(--muted); }
+    .meta{
+      margin-top:8px;
+      display:flex; gap:8px; flex-wrap:wrap;
+      color: rgba(233,240,247,.9);
+      font-size:.85rem;
+    }
+    .tag{ padding:4px 8px; border-radius:999px; background: rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.08); }
+    footer{
+      position:fixed; left:0; right:0; bottom:0;
+      background: rgba(11,15,20,.7);
+      border-top:1px solid rgba(255,255,255,.08);
+      backdrop-filter: blur(10px);
+      padding:10px 16px;
+    }
+    .footwrap{ max-width:900px; margin:0 auto; display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap; }
+    .small{ color:var(--muted); font-size:.85rem; }
+    a{ color: var(--accent2); text-decoration:none; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="logo">GS</div>
+      <div>
+        <h1>GreenScan</h1>
+        <p class="sub"> In <b>10 Sekunden</b> einen klaren Nachhaltigkeits-Tipp, genau im Moment der Entscheidung.</p>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="chooser" class="grid" aria-label="Kategorien">
+      <!-- Cards werden per JS befüllt -->
+    </section>
+
+    <section class="panel" aria-label="Tipps">
+      <div class="row" id="filters"></div>
+
+      <div class="search">
+        <input id="q" type="search" placeholder="Suche z.B. 'Kaffeebecher', 'Batterie', 'Pizzakarton'…" />
+        <button id="clear">Reset</button>
+      </div>
+
+      <div class="tips" id="tips"></div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footwrap">
+      <div class="small">📌 Uni-Projekt • GreenScan Demo •-</div>
+    </div>
+  </footer>
+
+  <script>
+    const DATA = [
+      // TRASH
+      {topic:"trash", title:"Kaffeebecher (Einweg)", tags:["Müll","Sofort"], bullets:[
+        "Wenn möglich: Mehrwegbecher nutzen (Mensa/To-go).",
+        "Alternative: eigenen Becher mitnehmen.",
+        "Deckel getrennt entsorgen, wenn Material unterschiedlich ist."
+      ]},
+      {topic:"trash", title:"Pizzakarton", tags:["Müll","Sofort"], bullets:[
+        "Sauberer Karton: Papier/Pappe.",
+        "Stark fettige Teile: Restmüll (weil Recycling sonst schwierig).",
+        "Beste Option: Pizza auf Teller, weniger Fett im Karton."
+      ]},
+      {topic:"trash", title:"Plastikverpackung", tags:["Müll","Alltag"], bullets:[
+        "Wenn leer: in die Wertstoff-/Gelbe Tonne (je nach Region).",
+        "Nicht auswaschen bis klinisch – kurz entleeren reicht oft.",
+        "Beim Einkauf: größere Packung oder unverpackt bevorzugen."
+      ]},
+      {topic:"trash", title:"Batterien & Akkus", tags:["Müll","Wichtig"], bullets:[
+        "Nie in den Hausmüll! Brandgefahr.",
+        "Rückgabe im Supermarkt/Elektronikmarkt (Sammelboxen).",
+        "Umsteigen auf wiederaufladbare Akkus, wo möglich."
+      ]},
+
+      // FOOD
+      {topic:"food", title:"Schneller nachhaltiger essen", tags:["Essen","Alltag"], bullets:[
+        "1–2 fleischfreie Tage pro Woche starten.",
+        "Reste verwerten: aus Gemüse wird Suppe/Pfanne.",
+        "Saisonal kaufen (weniger Transport/Heizhaus)."
+      ]},
+      {topic:"food", title:"Leitungswasser statt Flaschen", tags:["Essen","Sofort"], bullets:[
+        "Wiederbefüllbare Flasche nutzen.",
+        "Spart Verpackung & Transport.",
+        "Wenn du Sprudel magst: günstiger Wassersprudler."
+      ]},
+
+      // ENERGY
+      {topic:"energy", title:"Strom sparen ohne Aufwand", tags:["Energie","Sofort"], bullets:[
+        "Steckerleisten mit Schalter für Standby-Geräte.",
+        "LED statt Halogen, wenn möglich.",
+        "Waschmaschine: 30°C & volle Ladung."
+      ]},
+
+      // MOBILITY
+      {topic:"mobility", title:"Kurzstrecke clever ersetzen", tags:["Mobilität","Alltag"], bullets:[
+        "Bis 2–3 km: zu Fuß oder Fahrrad ist oft schneller.",
+        "ÖPNV/Carsharing für seltene Fahrten.",
+        "Fahrgemeinschaften: spart Kosten & Emissionen."
+      ]},
+
+      // CONSUMPTION
+      {topic:"consume", title:"Kaufen mit weniger Müll", tags:["Konsum","Alltag"], bullets:[
+        "Reparieren/Secondhand vor Neukauf prüfen.",
+        "Qualität statt billig (längere Lebensdauer).",
+        "Unnötige Retouren vermeiden: Maße checken."
+      ]},
+    ];
+
+    const TOPICS = [
+      {id:"trash", emoji:"🗑️", name:"Müll & Recycling", desc:"Richtig trennen + bessere Alternativen"},
+      {id:"consume", emoji:"🛍️", name:"Konsum & Alltag", desc:"Weniger kaufen, länger nutzen"},
+      {id:"energy", emoji:"⚡", name:"Energie", desc:"Sofort Tipps ohne Komfortverlust"},
+      {id:"mobility", emoji:"🚶", name:"Mobilität", desc:"Kurzstrecken & Pendeln smarter"},
+      {id:"food", emoji:"🍽️", name:"Essen", desc:"Einfacher Impact im Alltag"},
+    ];
+
+    const elChooser = document.getElementById("chooser");
+    const elFilters = document.getElementById("filters");
+    const elTips = document.getElementById("tips");
+    const elQ = document.getElementById("q");
+    const elClear = document.getElementById("clear");
+
+    let state = {
+      topic: null,
+      q: ""
+    };
+
+    function readTopicFromUrl(){
+      const u = new URL(window.location.href);
+      const t = u.searchParams.get("topic");
+      if (t && TOPICS.some(x => x.id === t)) state.topic = t;
+    }
+
+    function setUrlTopic(topic){
+      const u = new URL(window.location.href);
+      if (topic) u.searchParams.set("topic", topic);
+      else u.searchParams.delete("topic");
+      history.replaceState({}, "", u.toString());
+    }
+
+    function renderChooser(){
+      elChooser.innerHTML = "";
+      TOPICS.forEach(t => {
+        const div = document.createElement("div");
+        div.className = "card";
+        div.innerHTML = `
+          <div class="emoji">${t.emoji}</div>
+          <div class="title">${t.name}</div>
+          <p class="desc">${t.desc}</p>
+        `;
+        div.addEventListener("click", () => {
+          state.topic = t.id;
+          setUrlTopic(t.id);
+          render();
+          // Scroll to tips
+          document.querySelector(".panel").scrollIntoView({behavior:"smooth", block:"start"});
+        });
+        elChooser.appendChild(div);
+      });
+    }
+
+    function renderFilters(){
+      elFilters.innerHTML = "";
+      const all = document.createElement("div");
+      all.className = "pill" + (!state.topic ? " active" : "");
+      all.textContent = "Alle";
+      all.onclick = () => { state.topic = null; setUrlTopic(null); render(); };
+      elFilters.appendChild(all);
+
+      TOPICS.forEach(t => {
+        const p = document.createElement("div");
+        p.className = "pill" + (state.topic === t.id ? " active" : "");
+        p.textContent = `${t.emoji} ${t.name}`;
+        p.onclick = () => { state.topic = t.id; setUrlTopic(t.id); render(); };
+        elFilters.appendChild(p);
+      });
+    }
+
+    function matches(item){
+      if (state.topic && item.topic !== state.topic) return false;
+      if (!state.q) return true;
+      const q = state.q.toLowerCase();
+      const blob = (item.title + " " + item.tags.join(" ") + " " + item.bullets.join(" ")).toLowerCase();
+      return blob.includes(q);
+    }
+
+    function renderTips(){
+      elTips.innerHTML = "";
+      const items = DATA.filter(matches);
+      if (items.length === 0){
+        elTips.innerHTML = `<div class="tip"><h3>Keine Treffer</h3><ul><li>Versuch ein anderes Wort (z.B. „Becher“, „Karton“, „Batterie“).</li></ul></div>`;
+        return;
+      }
+      items.forEach(item => {
+        const topic = TOPICS.find(t => t.id === item.topic);
+        const div = document.createElement("div");
+        div.className = "tip";
+        div.innerHTML = `
+          <h3>${topic ? topic.emoji : "🌿"} ${item.title}</h3>
+          <ul>${item.bullets.map(b => `<li>${b}</li>`).join("")}</ul>
+          <div class="meta">
+            ${item.tags.map(t => `<span class="tag">${t}</span>`).join("")}
+          </div>
+        `;
+        elTips.appendChild(div);
+      });
+    }
+
+    function render(){
+      renderChooser();
+      renderFilters();
+      renderTips();
+      elQ.value = state.q;
+    }
+
+    elQ.addEventListener("input", (e) => { state.q = e.target.value.trim(); renderTips(); });
+    elClear.addEventListener("click", () => { state.q = ""; state.topic = state.topic; render(); });
+
+    // Init
+    readTopicFromUrl();
+    render();
+  </script>
+</body>
+</html>
